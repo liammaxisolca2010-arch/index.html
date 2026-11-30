@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 pequeños regalos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#fff1f2,#fce7f3,#fdf2f8);color:#5b2335}
+main{max-width:850px;margin:auto;padding:28px 16px 50px;text-align:center}
+h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:8px}.intro{max-width:600px;margin:0 auto 24px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.day{min-height:100px;border:1px solid #f4b8c8;background:#fff9fb;border-radius:18px;color:#7c2945;font-size:1.5rem;font-weight:700;cursor:pointer;box-shadow:0 3px 12px #d982a222}
+.day:disabled{opacity:.45;cursor:not-allowed}.day:hover:not(:disabled){transform:translateY(-2px)}
+#modal{display:none;position:fixed;inset:0;background:#4b152dcc;padding:18px;align-items:center;justify-content:center}
+.panel{background:#fff9fb;border-radius:24px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto;text-align:left}
+.panel h2{text-align:center}.panel p{white-space:pre-wrap;line-height:1.65}.panel img{max-width:100%;border-radius:14px}.close{display:block;margin:20px auto 0;border:0;border-radius:12px;padding:12px 20px;background:#a43a5c;color:white;cursor:pointer}
+@media(max-width:500px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.day{min-height:85px}}
+</style>
+</head>
+<body>
+<main>
+<h1>🎄 24 pequeños regalos 🎄</h1>
+<p class="intro">Un pequeño regalo cada día, desde el 1 hasta el 24 de diciembre. Espero que cada casillita te saque una sonrisa. ❤️</p>
+<div class="grid" id="grid"></div>
+</main>
+<div id="modal" onclick="if(event.target===this)closeGift()">
+<div class="panel"><h2 id="title"></h2><p id="message"></p><div id="media"></div><button class="close" onclick="closeGift()">Cerrar ♡</button></div>
+</div>
+<script>
+// EDITÁ CADA DÍA: texto, imagen (archivo o URL) y audio (archivo o URL).
+// Ejemplo: image: "foto1.jpg", audio: "audio1.mp3"
+// Poné los archivos junto a este HTML si usás nombres de archivo.
+const gifts = [
+{title:"Día 1 💌", message:"¡Feliz comienzo de diciembre! Este calendario es una pequeña forma de acompañarte hasta Navidad."},
+{title:"Día 2 ✨", message:"Escribí acá tu sorpresa del día 2."},
+{title:"Día 3 📷", message:"Escribí acá tu sorpresa del día 3."},
+{title:"Día 4 🎵", message:"Escribí acá tu sorpresa del día 4."},
+{title:"Día 5 💗", message:"Escribí acá tu sorpresa del día 5."},
+{title:"Día 6 🌟", message:"Escribí acá tu sorpresa del día 6."},
+{title:"Día 7 🫶", message:"Escribí acá tu sorpresa del día 7."},
+{title:"Día 8 🎁", message:"Escribí acá tu sorpresa del día 8."},
+{title:"Día 9 ☁️", message:"Escribí acá tu sorpresa del día 9."},
+{title:"Día 10 💫", message:"Escribí acá tu sorpresa del día 10."},
+{title:"Día 11 🧸", message:"Escribí acá tu sorpresa del día 11."},
+{title:"Día 12 🎄", message:"Escribí acá tu sorpresa del día 12."},
+{title:"Día 13 📝", message:"Escribí acá tu sorpresa del día 13."},
+{title:"Día 14 ❤️", message:"Escribí acá tu sorpresa del día 14."},
+{title:"Día 15 🌷", message:"Escribí acá tu sorpresa del día 15."},
+{title:"Día 16 🎀", message:"Escribí acá tu sorpresa del día 16."},
+{title:"Día 17 🌙", message:"Escribí acá tu sorpresa del día 17."},
+{title:"Día 18 🎶", message:"Escribí acá tu sorpresa del día 18."},
+{title:"Día 19 💌", message:"Escribí acá tu sorpresa del día 19."},
+{title:"Día 20 ⭐", message:"Escribí acá tu sorpresa del día 20."},
+{title:"Día 21 🎁", message:"Escribí acá tu sorpresa del día 21."},
+{title:"Día 22 ☃️", message:"Escribí acá tu sorpresa del día 22."},
+{title:"Día 23 🕯️", message:"Escribí acá tu sorpresa del día 23."},
+{title:"Día 24 🎅", message:"¡Feliz Navidad! Escribí acá tu mensaje final.",}
+];
+const today=new Date();
+const grid=document.getElementById("grid");
+gifts.forEach((gift,i)=>{
+ const day=i+1, btn=document.createElement("button");
+ btn.className="day";btn.textContent=day+" 🎁";
+ // Usa la fecha local del dispositivo. Antes de la fecha, queda bloqueado.
+ const unlocked=(today.getMonth()===11 && today.getDate()>=day) || today.getMonth()>11;
+ btn.disabled=!unlocked;
+ btn.title=unlocked?"Abrir regalo":"Se abre el "+day+" de diciembre";
+ btn.onclick=()=>openGift(i);
+ grid.appendChild(btn);
+});
+function openGift(i){
+ const g=gifts[i];document.getElementById("title").textContent=g.title;
+ document.getElementById("message").textContent=g.message||"";
+ const media=document.getElementById("media");media.innerHTML="";
+ if(g.image){const img=document.createElement("img");img.src=g.image;img.alt="Foto del regalo";media.appendChild(img)}
+ if(g.audio){const a=document.createElement("audio");a.controls=true;a.src=g.audio;media.appendChild(a)}
+ document.getElementById("modal").style.display="flex";
+}
+function closeGift(){document.getElementById("modal").style.display="none"}
+</script>
+</body>
+</html>
