@@ -3,82 +3,625 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>24 pequeños regalos</title>
+<title>24 pequeños regalos ❤️</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(135deg,#fff1f2,#fce7f3,#fdf2f8);color:#5b2335}
-main{max-width:850px;margin:auto;padding:28px 16px 50px;text-align:center}
-h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:8px}.intro{max-width:600px;margin:0 auto 24px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.day{min-height:100px;border:1px solid #f4b8c8;background:#fff9fb;border-radius:18px;color:#7c2945;font-size:1.5rem;font-weight:700;cursor:pointer;box-shadow:0 3px 12px #d982a222}
-.day:disabled{opacity:.45;cursor:not-allowed}.day:hover:not(:disabled){transform:translateY(-2px)}
-#modal{display:none;position:fixed;inset:0;background:#4b152dcc;padding:18px;align-items:center;justify-content:center}
-.panel{background:#fff9fb;border-radius:24px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto;text-align:left}
-.panel h2{text-align:center}.panel p{white-space:pre-wrap;line-height:1.65}.panel img{max-width:100%;border-radius:14px}.close{display:block;margin:20px auto 0;border:0;border-radius:12px;padding:12px 20px;background:#a43a5c;color:white;cursor:pointer}
-@media(max-width:500px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.day{min-height:85px}}
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#663047;
+ background:linear-gradient(145deg,#fff0f3,#fce4ec,#fff8f0);
+ overflow-x:hidden;
+}
+
+main{
+ max-width:950px;
+ margin:auto;
+ padding:25px 16px 60px;
+ text-align:center;
+ position:relative;
+ z-index:1;
+}
+
+h1{
+ font-size:clamp(2rem,7vw,3.5rem);
+ color:#a52f58;
+ margin:15px 0 8px;
+}
+
+.intro{
+ max-width:600px;
+ margin:0 auto 28px;
+ line-height:1.7;
+}
+
+#snow{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:10;
+ overflow:hidden;
+}
+
+.snowflake{
+ position:absolute;
+ top:-20px;
+ color:white;
+ text-shadow:0 0 5px #d58cae;
+ animation:fall linear infinite;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* PORTADA */
+
+#cover{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:linear-gradient(145deg,#8d2449,#c35c7d,#f0a9b9);
+}
+
+.cover-box{
+ max-width:480px;
+ width:100%;
+ padding:35px 22px;
+ border:2px solid #ffe5bd;
+ border-radius:28px;
+ text-align:center;
+ color:white;
+ background:#ffffff20;
+ box-shadow:0 15px 50px #51152c55;
+ backdrop-filter:blur(8px);
+}
+
+.cover-box h1{
+ color:#fff4e8;
+}
+
+.cover-box p{
+ line-height:1.8;
+}
+
+.open-cover{
+ border:0;
+ border-radius:30px;
+ padding:14px 28px;
+ background:#fff1d9;
+ color:#943651;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+/* MUSICA */
+
+.music-button{
+ border:1px solid #e9a4b8;
+ background:#fff8fa;
+ color:#963b5c;
+ border-radius:25px;
+ padding:10px 17px;
+ margin:12px 0 20px;
+ cursor:pointer;
+}
+
+/* REGALOS */
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ grid-auto-flow:dense;
+ gap:13px;
+ align-items:stretch;
+}
+
+.day{
+ position:relative;
+ min-width:0;
+ min-height:125px;
+ padding:15px 7px;
+ border:2px solid #f8d0dc;
+ border-radius:17px 17px 22px 22px;
+ background:linear-gradient(135deg,#e99bb2,#c85b7f);
+ color:white;
+ font-size:1.8rem;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 7px 14px #8f315222;
+ overflow:hidden;
+ transition:transform .3s,box-shadow .3s;
+}
+
+.day::before{
+ content:"";
+ position:absolute;
+ top:0;
+ bottom:0;
+ left:43%;
+ width:15%;
+ background:#ffe6b7;
+ opacity:.85;
+}
+
+.day::after{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ top:35%;
+ height:14%;
+ background:#ffe6b7;
+ opacity:.85;
+}
+
+.day span{
+ position:relative;
+ z-index:2;
+ display:block;
+ text-shadow:0 2px 4px #78304788;
+}
+
+.day .bow{
+ position:absolute;
+ z-index:3;
+ top:5px;
+ left:50%;
+ transform:translateX(-50%);
+ font-size:25px;
+}
+
+.day:hover:not(:disabled){
+ transform:translateY(-7px) rotate(-2deg);
+ box-shadow:0 12px 20px #8f315244;
+}
+
+.day:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+ filter:grayscale(.5);
+}
+
+/* DIFERENTES TAMAÑOS */
+
+.day:nth-child(5n+1){
+ min-height:155px;
+ grid-row:span 1;
+}
+
+.day:nth-child(7n+2){
+ min-height:110px;
+}
+
+.day:nth-child(6n+3){
+ grid-column:span 2;
+ min-height:135px;
+}
+
+.day:nth-child(9n+4){
+ min-height:175px;
+ background:linear-gradient(135deg,#b95b7a,#873454);
+}
+
+.day:nth-child(8n+6){
+ background:linear-gradient(135deg,#e5a5b5,#bd5578);
+}
+
+.day:nth-child(11n+8){
+ background:linear-gradient(135deg,#c7a1b7,#94617f);
+}
+
+/* VENTANA DEL REGALO */
+
+#modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#48172bd9;
+ padding:16px;
+ align-items:center;
+ justify-content:center;
+}
+
+.panel{
+ background:linear-gradient(145deg,#fffaf5,#fff0f4);
+ border:2px solid #f2c2d0;
+ border-radius:25px;
+ padding:25px 20px;
+ max-width:520px;
+ width:100%;
+ max-height:90vh;
+ overflow:auto;
+ text-align:center;
+ box-shadow:0 15px 50px #0004;
+ animation:appear .5s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:scale(.75) translateY(30px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.panel h2{
+ color:#a3385e;
+ font-size:27px;
+}
+
+.panel p{
+ white-space:pre-wrap;
+ line-height:1.8;
+}
+
+.panel img{
+ max-width:100%;
+ border-radius:17px;
+ margin-top:12px;
+ box-shadow:0 5px 15px #0002;
+}
+
+.panel audio{
+ width:100%;
+ margin-top:15px;
+}
+
+.close{
+ border:0;
+ border-radius:25px;
+ padding:12px 25px;
+ background:#a43a5c;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ margin-top:20px;
+}
+
+/* EFECTO RASPAR */
+
+.scratch-box{
+ position:relative;
+ margin:15px auto;
+ max-width:430px;
+ min-height:190px;
+ border-radius:15px;
+ overflow:hidden;
+ background:#fff1d9;
+}
+
+.scratch-box p{
+ padding:30px 15px;
+}
+
+#scratchCanvas{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ touch-action:none;
+ cursor:crosshair;
+}
+
+/* MOVIMIENTO */
+
+@media(max-width:550px){
+ .grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+ }
+ .day{
+  min-height:105px;
+  font-size:1.5rem;
+ }
+ .day:nth-child(6n+3){
+  grid-column:span 2;
+ }
+ .day:nth-child(9n+4){
+  min-height:145px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
 </style>
 </head>
+
 <body>
-<main>
-<h1>🎄 24 pequeños regalos 🎄</h1>
-<p class="intro">Un pequeño regalo cada día, desde el 1 hasta el 24 de diciembre. Espero que cada casillita te saque una sonrisa. ❤️</p>
-<div class="grid" id="grid"></div>
-</main>
-<div id="modal" onclick="if(event.target===this)closeGift()">
-<div class="panel"><h2 id="title"></h2><p id="message"></p><div id="media"></div><button class="close" onclick="closeGift()">Cerrar ♡</button></div>
+
+<div id="snow"></div>
+
+<!-- PORTADA -->
+
+<div id="cover">
+ <div class="cover-box">
+  <div style="font-size:65px">🎄🎁</div>
+  <h1>Una Navidad especial</h1>
+  <p>
+   Preparé 24 pequeños regalos para vos.
+   Uno por cada día de diciembre.
+   Espero que cada sorpresa te recuerde lo especial que sos. ❤️
+  </p>
+  <button class="open-cover" onclick="enterCalendar()">
+   Abrir mi calendario 💌
+  </button>
+ </div>
 </div>
+
+<main>
+
+<h1>🎄 24 pequeños regalos 🎄</h1>
+
+<p class="intro">
+Un pequeño regalo cada día, desde el 1 hasta el 24 de diciembre.
+Cada casillita guarda una sorpresa especial para vos. ❤️
+</p>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+ ♫ Activar música
+</button>
+
+<div class="grid" id="grid"></div>
+
+<p style="margin-top:30px;color:#a45b75">
+ Hecho con mucho cariño ❤️
+</p>
+
+</main>
+
+<!-- MUSICA -->
+
+<audio id="backgroundMusic" src="navidad.mp3" loop></audio>
+
+<!-- VENTANA -->
+
+<div id="modal" onclick="if(event.target===this)closeGift()">
+ <div class="panel">
+  <h2 id="title"></h2>
+  <div id="messageArea"></div>
+  <div id="media"></div>
+  <button class="close" onclick="closeGift()">Cerrar ♡</button>
+ </div>
+</div>
+
 <script>
-// EDITÁ CADA DÍA: texto, imagen (archivo o URL) y audio (archivo o URL).
-// Ejemplo: image: "foto1.jpg", audio: "audio1.mp3"
-// Poné los archivos junto a este HTML si usás nombres de archivo.
+
+// NIEVE ANIMADA
+
+const snow=document.getElementById("snow");
+
+for(let i=0;i<35;i++){
+ const flake=document.createElement("div");
+ flake.className="snowflake";
+ flake.textContent="❄";
+ flake.style.left=Math.random()*100+"%";
+ flake.style.fontSize=(10+Math.random()*15)+"px";
+ flake.style.animationDuration=(7+Math.random()*12)+"s";
+ flake.style.animationDelay=(-Math.random()*15)+"s";
+ snow.appendChild(flake);
+}
+
+// TUS 24 REGALOS
+
 const gifts = [
-{title:"Día 1 💌", message:"¡Feliz comienzo de diciembre mi corazon! Este calendario es una pequeña forma de darte mi compañia cada mañanita hasta Navidad."},
-{title:"Día 2 ✨", message:"Quiero q sepas que sosh muuy especial para mi mi vida. Espero q este pequeño detalle te saque una sonriza mi corazon.",
-image: "foto1.JPG",
+{
+ title:"Día 1 💌",
+ message:"¡Feliz comienzo de diciembre mi corazon! Este calendario es una pequeña forma de darte mi compañia cada mañanita hasta Navidad."
 },
-{title:"Día 3 📷", message:"Escribí acá tu sorpresa del día 3."},
-{title:"Día 4 🎵", message:"Escribí acá tu sorpresa del día 4."},
-{title:"Día 5 💗", message:"Escribí acá tu sorpresa del día 5."},
-{title:"Día 6 🌟", message:"Escribí acá tu sorpresa del día 6."},
-{title:"Día 7 🫶", message:"Escribí acá tu sorpresa del día 7."},
-{title:"Día 8 🎁", message:"Escribí acá tu sorpresa del día 8."},
-{title:"Día 9 ☁️", message:"Escribí acá tu sorpresa del día 9."},
-{title:"Día 10 💫", message:"Escribí acá tu sorpresa del día 10."},
-{title:"Día 11 🧸", message:"Escribí acá tu sorpresa del día 11."},
-{title:"Día 12 🎄", message:"Escribí acá tu sorpresa del día 12."},
-{title:"Día 13 📝", message:"Escribí acá tu sorpresa del día 13."},
-{title:"Día 14 ❤️", message:"Escribí acá tu sorpresa del día 14."},
-{title:"Día 15 🌷", message:"Escribí acá tu sorpresa del día 15."},
-{title:"Día 16 🎀", message:"Escribí acá tu sorpresa del día 16."},
-{title:"Día 17 🌙", message:"Escribí acá tu sorpresa del día 17."},
-{title:"Día 18 🎶", message:"Escribí acá tu sorpresa del día 18."},
-{title:"Día 19 💌", message:"Escribí acá tu sorpresa del día 19."},
-{title:"Día 20 ⭐", message:"Escribí acá tu sorpresa del día 20."},
-{title:"Día 21 🎁", message:"Escribí acá tu sorpresa del día 21."},
-{title:"Día 22 ☃️", message:"Escribí acá tu sorpresa del día 22."},
-{title:"Día 23 🕯️", message:"Escribí acá tu sorpresa del día 23."},
-{title:"Día 24 🎅", message:"¡Feliz Navidad! Escribí acá tu mensaje final.",}
+{
+ title:"Día 2 ✨",
+ message:"Quiero q sepas que sosh muuy especial para mi mi vida. Espero q este pequeño detalle te saque una sonriza mi corazon.",
+ image:"foto1.JPG"
+},
+{title:"Día 3 📷",message:"Escribí acá tu sorpresa del día 3."},
+{title:"Día 4 🎵",message:"Escribí acá tu sorpresa del día 4."},
+{title:"Día 5 💗",message:"Escribí acá tu sorpresa del día 5.",scratch:true},
+{title:"Día 6 🌟",message:"Escribí acá tu sorpresa del día 6."},
+{title:"Día 7 🫶",message:"Escribí acá tu sorpresa del día 7."},
+{title:"Día 8 🎁",message:"Escribí acá tu sorpresa del día 8.",scratch:true},
+{title:"Día 9 ☁️",message:"Escribí acá tu sorpresa del día 9."},
+{title:"Día 10 💫",message:"Escribí acá tu sorpresa del día 10."},
+{title:"Día 11 🧸",message:"Escribí acá tu sorpresa del día 11.",scratch:true},
+{title:"Día 12 🎄",message:"Escribí acá tu sorpresa del día 12."},
+{title:"Día 13 📝",message:"Escribí acá tu sorpresa del día 13."},
+{title:"Día 14 ❤️",message:"Escribí acá tu sorpresa del día 14."},
+{title:"Día 15 🌷",message:"Escribí acá tu sorpresa del día 15."},
+{title:"Día 16 🎀",message:"Escribí acá tu sorpresa del día 16."},
+{title:"Día 17 🌙",message:"Escribí acá tu sorpresa del día 17.",scratch:true},
+{title:"Día 18 🎶",message:"Escribí acá tu sorpresa del día 18."},
+{title:"Día 19 💌",message:"Escribí acá tu sorpresa del día 19."},
+{title:"Día 20 ⭐",message:"Escribí acá tu sorpresa del día 20."},
+{title:"Día 21 🎁",message:"Escribí acá tu sorpresa del día 21."},
+{title:"Día 22 ☃️",message:"Escribí acá tu sorpresa del día 22."},
+{title:"Día 23 🕯️",message:"Escribí acá tu sorpresa del día 23.",scratch:true},
+{title:"Día 24 🎅",message:"¡Feliz Navidad! Escribí acá tu mensaje final."}
 ];
+
+// PORTADA
+
+function enterCalendar(){
+ document.getElementById("cover").style.display="none";
+}
+
+// MUSICA
+
+const music=document.getElementById("backgroundMusic");
+const musicButton=document.getElementById("musicButton");
+
+async function toggleMusic(){
+ if(music.paused){
+  try{
+   await music.play();
+   musicButton.textContent="♫ Pausar música";
+  }catch(error){
+   musicButton.textContent="Subí navidad.mp3 primero";
+  }
+ }else{
+  music.pause();
+  musicButton.textContent="♫ Activar música";
+ }
+}
+
+// CALENDARIO Y FECHAS
+
 const today=new Date();
 const grid=document.getElementById("grid");
+
 gifts.forEach((gift,i)=>{
- const day=i+1, btn=document.createElement("button");
- btn.className="day";btn.textContent=day+" 🎁";
- // Usa la fecha local del dispositivo. Antes de la fecha, queda bloqueado.
- const unlocked=(today.getMonth()===11 && today.getDate()>=day) || today.getMonth()>11;
+ const day=i+1;
+ const btn=document.createElement("button");
+
+ btn.className="day";
+ btn.innerHTML='<span class="bow">🎀</span><span>'+day+'</span>';
+
+ const unlocked=
+  (today.getMonth()===11 && today.getDate()>=day) ||
+  today.getMonth()>11;
+
  btn.disabled=!unlocked;
  btn.title=unlocked?"Abrir regalo":"Se abre el "+day+" de diciembre";
+
  btn.onclick=()=>openGift(i);
+
  grid.appendChild(btn);
 });
+
+// ABRIR REGALO
+
 function openGift(i){
- const g=gifts[i];document.getElementById("title").textContent=g.title;
- document.getElementById("message").textContent=g.message||"";
- const media=document.getElementById("media");media.innerHTML="";
- if(g.image){const img=document.createElement("img");img.src=g.image;img.alt="Foto del regalo";media.appendChild(img)}
- if(g.audio){const a=document.createElement("audio");a.controls=true;a.src=g.audio;media.appendChild(a)}
+ const g=gifts[i];
+
+ document.getElementById("title").textContent=g.title;
+
+ const messageArea=document.getElementById("messageArea");
+ const media=document.getElementById("media");
+
+ messageArea.innerHTML="";
+ media.innerHTML="";
+
+ if(g.scratch){
+  const box=document.createElement("div");
+  box.className="scratch-box";
+
+  const p=document.createElement("p");
+  p.textContent=g.message;
+
+  const canvas=document.createElement("canvas");
+  canvas.id="scratchCanvas";
+  canvas.width=430;
+  canvas.height=190;
+
+  box.appendChild(p);
+  box.appendChild(canvas);
+  messageArea.appendChild(box);
+
+  const ctx=canvas.getContext("2d");
+
+  ctx.fillStyle="#bd8b9e";
+  ctx.fillRect(0,0,430,190);
+
+  ctx.fillStyle="#fff";
+  ctx.font="bold 23px Georgia";
+  ctx.textAlign="center";
+  ctx.fillText("✨ RASPÁ AQUÍ ✨",215,95);
+
+  ctx.font="16px Georgia";
+  ctx.fillText("Descubrí tu sorpresa ❤️",215,125);
+
+  let scratching=false;
+  let revealed=false;
+
+  canvas.addEventListener("pointerdown",e=>{
+   scratching=true;
+   canvas.setPointerCapture(e.pointerId);
+   erase(e);
+  });
+
+  canvas.addEventListener("pointermove",e=>{
+   if(scratching)erase(e);
+  });
+
+  canvas.addEventListener("pointerup",()=>{
+   scratching=false;
+   checkScratch();
+  });
+
+  canvas.addEventListener("pointercancel",()=>{
+   scratching=false;
+  });
+
+  function erase(e){
+   const rect=canvas.getBoundingClientRect();
+   const x=(e.clientX-rect.left)*canvas.width/rect.width;
+   const y=(e.clientY-rect.top)*canvas.height/rect.height;
+
+   ctx.globalCompositeOperation="destination-out";
+   ctx.beginPath();
+   ctx.arc(x,y,24,0,Math.PI*2);
+   ctx.fill();
+   ctx.globalCompositeOperation="source-over";
+  }
+
+  function checkScratch(){
+   if(revealed)return;
+
+   const pixels=ctx.getImageData(0,0,430,190).data;
+   let erased=0;
+
+   for(let i=3;i<pixels.length;i+=4){
+    if(pixels[i]<100)erased++;
+   }
+
+   if(erased/(pixels.length/4)>.38){
+    revealed=true;
+    canvas.style.transition="opacity .7s";
+    canvas.style.opacity="0";
+    setTimeout(()=>canvas.remove(),750);
+   }
+  }
+
+ }else{
+  const p=document.createElement("p");
+  p.textContent=g.message||"";
+  messageArea.appendChild(p);
+ }
+
+ if(g.image){
+  const img=document.createElement("img");
+  img.src=g.image;
+  img.alt="Foto del regalo";
+  media.appendChild(img);
+
+  img.onerror=()=>{
+   img.alt="No se pudo cargar la foto. Revisá el nombre del archivo.";
+  };
+ }
+
+ if(g.audio){
+  const a=document.createElement("audio");
+  a.controls=true;
+  a.src=g.audio;
+  media.appendChild(a);
+ }
+
  document.getElementById("modal").style.display="flex";
 }
-function closeGift(){document.getElementById("modal").style.display="none"}
+
+function closeGift(){
+ document.getElementById("modal").style.display="none";
+}
+
 </script>
+
 </body>
 </html>
