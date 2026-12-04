@@ -1,3 +1,5 @@
+```html
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -37,6 +39,7 @@ h1{
  line-height:1.7;
 }
 
+/* NIEVE ANIMADA */
 #snow{
  position:fixed;
  inset:0;
@@ -58,7 +61,6 @@ h1{
 }
 
 /* PORTADA */
-
 #cover{
  position:fixed;
  inset:0;
@@ -83,13 +85,8 @@ h1{
  backdrop-filter:blur(8px);
 }
 
-.cover-box h1{
- color:#fff4e8;
-}
-
-.cover-box p{
- line-height:1.8;
-}
+.cover-box h1{color:#fff4e8}
+.cover-box p{line-height:1.8}
 
 .open-cover{
  border:0;
@@ -102,8 +99,7 @@ h1{
  cursor:pointer;
 }
 
-/* MUSICA */
-
+/* MUSICA DE FONDO */
 .music-button{
  border:1px solid #e9a4b8;
  background:#fff8fa;
@@ -115,7 +111,6 @@ h1{
 }
 
 /* REGALOS */
-
 .grid{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
@@ -190,16 +185,8 @@ h1{
  filter:grayscale(.5);
 }
 
-/* DIFERENTES TAMAÑOS */
-
-.day:nth-child(5n+1){
- min-height:155px;
- grid-row:span 1;
-}
-
-.day:nth-child(7n+2){
- min-height:110px;
-}
+.day:nth-child(5n+1){min-height:155px}
+.day:nth-child(7n+2){min-height:110px}
 
 .day:nth-child(6n+3){
  grid-column:span 2;
@@ -219,8 +206,7 @@ h1{
  background:linear-gradient(135deg,#c7a1b7,#94617f);
 }
 
-/* VENTANA DEL REGALO */
-
+/* VENTANA DE LOS REGALOS */
 #modal{
  display:none;
  position:fixed;
@@ -284,8 +270,7 @@ h1{
  margin-top:20px;
 }
 
-/* EFECTO RASPAR */
-
+/* REGALOS PARA RASPAR */
 .scratch-box{
  position:relative;
  margin:15px auto;
@@ -296,9 +281,7 @@ h1{
  background:#fff1d9;
 }
 
-.scratch-box p{
- padding:30px 15px;
-}
+.scratch-box p{padding:30px 15px}
 
 #scratchCanvas{
  position:absolute;
@@ -309,22 +292,132 @@ h1{
  cursor:crosshair;
 }
 
-/* MOVIMIENTO */
+/* TOCADISCOS DEL DIA 4 */
+.turntable-box{
+ margin:22px auto 10px;
+ padding:20px 14px;
+ max-width:360px;
+ border-radius:22px;
+ background:linear-gradient(145deg,#f7dce5,#edc0d0);
+ box-shadow:inset 0 2px 8px #ffffffaa,0 8px 20px #8f315222;
+ animation:turntableEntry .8s ease both;
+}
 
+@keyframes turntableEntry{
+ from{opacity:0;transform:translateY(25px) scale(.85)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.turntable{
+ position:relative;
+ width:220px;
+ height:185px;
+ margin:0 auto 15px;
+ border-radius:18px;
+ background:linear-gradient(145deg,#8f536b,#542b43);
+ box-shadow:inset 0 3px 8px #ffffff33,0 8px 15px #542b4344;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.vinyl{
+ width:155px;
+ height:155px;
+ border-radius:50%;
+ background:
+ repeating-radial-gradient(circle,#17151a 0px,#29252c 2px,#111015 4px,#29252c 5px);
+ border:5px solid #17151a;
+ box-shadow:0 4px 12px #0006;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.vinyl-center{
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#f4c2d1,#bd5578);
+ border:4px solid #f9e3e9;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+}
+
+.vinyl.playing{
+ animation:spinVinyl 2.2s linear infinite;
+}
+
+@keyframes spinVinyl{
+ from{transform:rotate(0deg)}
+ to{transform:rotate(360deg)}
+}
+
+.turntable-arm{
+ position:absolute;
+ width:65px;
+ height:7px;
+ background:#e8c8a8;
+ border-radius:8px;
+ top:25px;
+ right:13px;
+ transform:rotate(35deg);
+ transform-origin:right center;
+ box-shadow:0 2px 4px #0005;
+}
+
+.turntable-arm::before{
+ content:"";
+ position:absolute;
+ right:-5px;
+ top:-5px;
+ width:16px;
+ height:16px;
+ border-radius:50%;
+ background:#f3d8bc;
+ border:3px solid #8f536b;
+}
+
+.turntable-button{
+ border:0;
+ border-radius:25px;
+ padding:12px 22px;
+ background:#963b5c;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 4px 10px #963b5c33;
+}
+
+.turntable-button:active{transform:scale(.96)}
+
+.turntable-caption{
+ margin:0 0 14px;
+ color:#843752;
+ font-size:14px;
+}
+
+/* ADAPTACION PARA CELULARES */
 @media(max-width:550px){
  .grid{
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:9px;
  }
+
  .day{
   min-height:105px;
   font-size:1.5rem;
  }
- .day:nth-child(6n+3){
-  grid-column:span 2;
- }
- .day:nth-child(9n+4){
-  min-height:145px;
+
+ .day:nth-child(6n+3){grid-column:span 2}
+ .day:nth-child(9n+4){min-height:145px}
+
+ .turntable{
+  width:200px;
+  height:175px;
  }
 }
 
@@ -342,7 +435,6 @@ h1{
 <div id="snow"></div>
 
 <!-- PORTADA -->
-
 <div id="cover">
  <div class="cover-box">
   <div style="font-size:65px">🎄🎁</div>
@@ -359,7 +451,6 @@ h1{
 </div>
 
 <main>
-
 <h1>🎄 24 pequeños regalos 🎄</h1>
 
 <p class="intro">
@@ -376,15 +467,12 @@ Cada casillita guarda una sorpresa especial para vos. ❤️
 <p style="margin-top:30px;color:#a45b75">
  Hecho con mucho cariño ❤️
 </p>
-
 </main>
 
-<!-- MUSICA -->
-
+<!-- MUSICA DE FONDO -->
 <audio id="backgroundMusic" src="navidad.mp3" loop></audio>
 
-<!-- VENTANA -->
-
+<!-- VENTANA DE LOS REGALOS -->
 <div id="modal" onclick="if(event.target===this)closeGift()">
  <div class="panel">
   <h2 id="title"></h2>
@@ -396,8 +484,7 @@ Cada casillita guarda una sorpresa especial para vos. ❤️
 
 <script>
 
-// NIEVE ANIMADA
-
+/* NIEVE ANIMADA */
 const snow=document.getElementById("snow");
 
 for(let i=0;i<35;i++){
@@ -411,54 +498,192 @@ for(let i=0;i<35;i++){
  snow.appendChild(flake);
 }
 
-// TUS 24 REGALOS
+/* =================================
+   TUS 24 REGALOS
+
+   Cambiá el texto de message para editar
+   cada mensaje.
+
+   Para agregar una foto:
+   image:"nombre.jpg"
+
+   Para agregar un audio:
+   audio:"nombre.mp3"
+
+   Para activar el raspadito:
+   scratch:true
+================================= */
 
 const gifts = [
+
+/* DIA 1 */
 {
  title:"Día 1 💌",
  message:"¡Feliz comienzo de diciembre mi corazon! Este calendario es una pequeña forma de darte mi compañia cada mañanita hasta Navidad."
 },
+
+/* DIA 2 */
 {
  title:"Día 2 ✨",
  message:"Quiero q sepas que sosh muuy especial para mi mi vida. Espero q este pequeño detalle te saque una sonriza mi corazon.",
  image:"foto1.JPG"
 },
-{title:"Día 3 📷",message:"Ya es dia treesss mi corazonnn, quiero q sepas q estoy realmente agradecido de tenerte en mi vida y me doy cuenta con el pasar del tiempo de todo lo q disfruto y amo siempre pasar tiempo contigo y el privilegio simplementede estar en tu dia a dia me es lo mas honrado posible, te amo mi amor hermosa💝💖💗."},
-{title:"Día 4 🎵",message:"Escribí acá tu sorpresa del día 4."},
-{title:"Día 5 💗",message:"Escribí acá tu sorpresa del día 5.",scratch:true},
-{title:"Día 6 🌟",message:"Escribí acá tu sorpresa del día 6."},
-{title:"Día 7 🫶",message:"Escribí acá tu sorpresa del día 7."},
-{title:"Día 8 🎁",message:"Escribí acá tu sorpresa del día 8.",scratch:true},
-{title:"Día 9 ☁️",message:"Escribí acá tu sorpresa del día 9."},
-{title:"Día 10 💫",message:"Escribí acá tu sorpresa del día 10."},
-{title:"Día 11 🧸",message:"Escribí acá tu sorpresa del día 11.",scratch:true},
-{title:"Día 12 🎄",message:"Escribí acá tu sorpresa del día 12."},
-{title:"Día 13 📝",message:"Escribí acá tu sorpresa del día 13."},
-{title:"Día 14 ❤️",message:"Escribí acá tu sorpresa del día 14."},
-{title:"Día 15 🌷",message:"Escribí acá tu sorpresa del día 15."},
-{title:"Día 16 🎀",message:"Escribí acá tu sorpresa del día 16."},
-{title:"Día 17 🌙",message:"Escribí acá tu sorpresa del día 17.",scratch:true},
-{title:"Día 18 🎶",message:"Escribí acá tu sorpresa del día 18."},
-{title:"Día 19 💌",message:"Escribí acá tu sorpresa del día 19."},
-{title:"Día 20 ⭐",message:"Escribí acá tu sorpresa del día 20."},
-{title:"Día 21 🎁",message:"Escribí acá tu sorpresa del día 21."},
-{title:"Día 22 ☃️",message:"Escribí acá tu sorpresa del día 22."},
-{title:"Día 23 🕯️",message:"Escribí acá tu sorpresa del día 23.",scratch:true},
-{title:"Día 24 🎅",message:"¡Feliz Navidad! Escribí acá tu mensaje final."}
+
+/* DIA 3 */
+{
+ title:"Día 3 📷",
+ message:"Ya es dia treesss mi corazonnn, quiero q sepas q estoy realmente agradecido de tenerte en mi vida y me doy cuenta con el pasar del tiempo de todo lo q disfruto y amo siempre pasar tiempo contigo y el privilegio simplementede estar en tu dia a dia me es lo mas honrado posible, te amo mi amor hermosa💝💖💗."
+},
+
+/* DIA 4: TOCADISCOS */
+{
+ title:"Día 4 🎵",
+
+ // CAMBIA ESTE TEXTO POR TU MENSAJE
+ message:"Escribí acá tu sorpresa del día 4.",
+
+ // NO CAMBIES ESTO
+ turntable:true
+},
+
+/* DIA 5 */
+{
+ title:"Día 5 💗",
+ message:"Escribí acá tu sorpresa del día 5.",
+ scratch:true
+},
+
+/* DIA 6 */
+{
+ title:"Día 6 🌟",
+ message:"Escribí acá tu sorpresa del día 6."
+},
+
+/* DIA 7 */
+{
+ title:"Día 7 🫶",
+ message:"Escribí acá tu sorpresa del día 7."
+},
+
+/* DIA 8 */
+{
+ title:"Día 8 🎁",
+ message:"Escribí acá tu sorpresa del día 8.",
+ scratch:true
+},
+
+/* DIA 9 */
+{
+ title:"Día 9 ☁️",
+ message:"Escribí acá tu sorpresa del día 9."
+},
+
+/* DIA 10 */
+{
+ title:"Día 10 💫",
+ message:"Escribí acá tu sorpresa del día 10."
+},
+
+/* DIA 11 */
+{
+ title:"Día 11 🧸",
+ message:"Escribí acá tu sorpresa del día 11.",
+ scratch:true
+},
+
+/* DIA 12 */
+{
+ title:"Día 12 🎄",
+ message:"Escribí acá tu sorpresa del día 12."
+},
+
+/* DIA 13 */
+{
+ title:"Día 13 📝",
+ message:"Escribí acá tu sorpresa del día 13."
+},
+
+/* DIA 14 */
+{
+ title:"Día 14 ❤️",
+ message:"Escribí acá tu sorpresa del día 14."
+},
+
+/* DIA 15 */
+{
+ title:"Día 15 🌷",
+ message:"Escribí acá tu sorpresa del día 15."
+},
+
+/* DIA 16 */
+{
+ title:"Día 16 🎀",
+ message:"Escribí acá tu sorpresa del día 16."
+},
+
+/* DIA 17 */
+{
+ title:"Día 17 🌙",
+ message:"Escribí acá tu sorpresa del día 17.",
+ scratch:true
+},
+
+/* DIA 18 */
+{
+ title:"Día 18 🎶",
+ message:"Escribí acá tu sorpresa del día 18."
+},
+
+/* DIA 19 */
+{
+ title:"Día 19 💌",
+ message:"Escribí acá tu sorpresa del día 19."
+},
+
+/* DIA 20 */
+{
+ title:"Día 20 ⭐",
+ message:"Escribí acá tu sorpresa del día 20."
+},
+
+/* DIA 21 */
+{
+ title:"Día 21 🎁",
+ message:"Escribí acá tu sorpresa del día 21."
+},
+
+/* DIA 22 */
+{
+ title:"Día 22 ☃️",
+ message:"Escribí acá tu sorpresa del día 22."
+},
+
+/* DIA 23 */
+{
+ title:"Día 23 🕯️",
+ message:"Escribí acá tu sorpresa del día 23.",
+ scratch:true
+},
+
+/* DIA 24 */
+{
+ title:"Día 24 🎅",
+ message:"¡Feliz Navidad! Escribí acá tu mensaje final."
+}
+
 ];
 
-// PORTADA
-
+/* ABRIR EL CALENDARIO */
 function enterCalendar(){
  document.getElementById("cover").style.display="none";
 }
 
-// MUSICA
-
+/* MUSICA DE FONDO */
 const music=document.getElementById("backgroundMusic");
 const musicButton=document.getElementById("musicButton");
 
 async function toggleMusic(){
+
  if(music.paused){
   try{
    await music.play();
@@ -472,12 +697,12 @@ async function toggleMusic(){
  }
 }
 
-// CALENDARIO Y FECHAS
-
+/* CREAR CALENDARIO */
 const today=new Date();
 const grid=document.getElementById("grid");
 
 gifts.forEach((gift,i)=>{
+
  const day=i+1;
  const btn=document.createElement("button");
 
@@ -490,15 +715,23 @@ gifts.forEach((gift,i)=>{
 
  btn.disabled=!unlocked;
  btn.title=unlocked?"Abrir regalo":"Se abre el "+day+" de diciembre";
-
  btn.onclick=()=>openGift(i);
 
  grid.appendChild(btn);
 });
 
-// ABRIR REGALO
+/* AUDIO DEL TOCADISCOS */
+let turntableAudio=null;
 
+/* ABRIR UN REGALO */
 function openGift(i){
+
+ if(turntableAudio){
+  turntableAudio.pause();
+  turntableAudio.currentTime=0;
+  turntableAudio=null;
+ }
+
  const g=gifts[i];
 
  document.getElementById("title").textContent=g.title;
@@ -509,7 +742,9 @@ function openGift(i){
  messageArea.innerHTML="";
  media.innerHTML="";
 
+ /* REGALOS PARA RASPAR */
  if(g.scratch){
+
   const box=document.createElement("div");
   box.className="scratch-box";
 
@@ -561,7 +796,9 @@ function openGift(i){
   });
 
   function erase(e){
+
    const rect=canvas.getBoundingClientRect();
+
    const x=(e.clientX-rect.left)*canvas.width/rect.width;
    const y=(e.clientY-rect.top)*canvas.height/rect.height;
 
@@ -569,10 +806,12 @@ function openGift(i){
    ctx.beginPath();
    ctx.arc(x,y,24,0,Math.PI*2);
    ctx.fill();
+
    ctx.globalCompositeOperation="source-over";
   }
 
   function checkScratch(){
+
    if(revealed)return;
 
    const pixels=ctx.getImageData(0,0,430,190).data;
@@ -583,23 +822,30 @@ function openGift(i){
    }
 
    if(erased/(pixels.length/4)>.38){
+
     revealed=true;
     canvas.style.transition="opacity .7s";
     canvas.style.opacity="0";
+
     setTimeout(()=>canvas.remove(),750);
    }
   }
 
  }else{
+
   const p=document.createElement("p");
   p.textContent=g.message||"";
   messageArea.appendChild(p);
  }
 
+ /* MOSTRAR FOTO */
  if(g.image){
+
   const img=document.createElement("img");
+
   img.src=g.image;
   img.alt="Foto del regalo";
+
   media.appendChild(img);
 
   img.onerror=()=>{
@@ -607,21 +853,105 @@ function openGift(i){
   };
  }
 
+ /* MOSTRAR AUDIO NORMAL */
  if(g.audio){
+
   const a=document.createElement("audio");
+
   a.controls=true;
   a.src=g.audio;
+
   media.appendChild(a);
+ }
+
+ /* TOCADISCOS DEL DIA 4 */
+ if(g.turntable){
+
+  const box=document.createElement("div");
+  box.className="turntable-box";
+
+  const caption=document.createElement("p");
+  caption.className="turntable-caption";
+  caption.textContent="Una canción especial para vos ❤️";
+
+  const turntable=document.createElement("div");
+  turntable.className="turntable";
+
+  const vinyl=document.createElement("div");
+  vinyl.className="vinyl";
+  vinyl.innerHTML='<div class="vinyl-center">❤️</div>';
+
+  const arm=document.createElement("div");
+  arm.className="turntable-arm";
+
+  const button=document.createElement("button");
+  button.className="turntable-button";
+  button.textContent="▶ Reproducir canción";
+
+  // ARCHIVO DE MUSICA DEL DIA 4
+  const audio=document.createElement("audio");
+  audio.src="dia4.mp3";
+  audio.preload="none";
+
+  turntableAudio=audio;
+
+  button.onclick=async()=>{
+
+   if(audio.paused){
+
+    try{
+     await audio.play();
+     vinyl.classList.add("playing");
+     button.textContent="Ⅱ Pausar canción";
+    }catch(error){
+     button.textContent="No se pudo reproducir";
+    }
+
+   }else{
+
+    audio.pause();
+    vinyl.classList.remove("playing");
+    button.textContent="▶ Reproducir canción";
+   }
+  };
+
+  audio.onended=()=>{
+   vinyl.classList.remove("playing");
+   button.textContent="▶ Reproducir canción";
+  };
+
+  audio.onerror=()=>{
+   vinyl.classList.remove("playing");
+   button.textContent="No se encontró dia4.mp3";
+  };
+
+  turntable.appendChild(vinyl);
+  turntable.appendChild(arm);
+
+  box.appendChild(caption);
+  box.appendChild(turntable);
+  box.appendChild(button);
+  box.appendChild(audio);
+
+  media.appendChild(box);
  }
 
  document.getElementById("modal").style.display="flex";
 }
 
+/* CERRAR REGALO Y DETENER EL TOCADISCOS */
 function closeGift(){
+
+ if(turntableAudio){
+  turntableAudio.pause();
+  turntableAudio.currentTime=0;
+  turntableAudio=null;
+ }
+
  document.getElementById("modal").style.display="none";
 }
 
 </script>
-
 </body>
 </html>
+```
